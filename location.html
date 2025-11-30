@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Location</title>
+</head>
+<body>
+    <nav>
+        <div class="nav-bar">
+            <div class="logo">
+                <h1 class="aos"><a href="index.html">AndRaGe</a></h1>
+            </div>
+                <ul class="menu" id="menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about-us">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="location.html">Location</a></li>
+                    <li class="Race"><a href="team.html">Racing Team</a></li>
+                </ul>
+                <div class="speedo aos" id="speedo">
+                    <img src="Assets/img/speedo.png" class="base">
+                    <img src="Assets/img/jarum.png" class="top" id="top">
+                </div>
+        </div>
+    </nav>
+
+    <div class="location-top">
+        <h1 class="aos">GARAGE LOCATION</h1>
+    </div>
+
+    <div class="location-container">
+        <div class="location-subcontainer">
+            <div class="location-box1 aos"><a href="https://maps.app.goo.gl/Ns1yfBad8Cey8NpQA">
+                <i class="fa-solid fa-location-dot aos"></i>
+                <h2 class="aos">Pondok Labu</h2>
+                </a>
+            </div>
+            <div class="location-box2 aos"><a href="https://maps.app.goo.gl/wPwc1JCSEe4To4jk9">
+                <i class="fa-solid fa-location-dot aos"></i>
+                <h2 class="aos">Limo</h2>
+            </a>
+            </div>
+        </div>
+   
+    
+        <form action="#" method="POST" class="form-container aos">
+            <h1>BOOKING NOW!</h1>
+
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Input your name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Input your email" required>
+
+            <label>Motorcycle Type</label>
+            <input type="text" name="motor-type" placeholder="Matic/Big Matic/Sport" required>
+
+            <label>Motorcycle CC</label>
+            <select name="motorcycle_cc" required>
+                <option value="">-- Choose Your Motorcycle CC</option>
+                <option value="110cc">110 cc</option>
+                <option value="125cc">125 cc</option>
+                <option value="150cc">150 cc</option>
+                <option value="160cc">160 cc</option>
+                <option value="175cc">175 cc</option>
+                <option value="250cc">250 cc</option>
+                <option value="250-up">> 250 cc</option>
+            </select>
+
+            <label>Services Category</label>
+            <select name="category" required>
+                <option value="">-- Choose Services Category</option>
+                <option value="general">General Services</option>
+                <option value="performance">Performance Services</option>
+            </select>
+
+            <label>Garage Location</label>
+            <select name="gar-loc" required>
+                <option value="">-- Choose Garage Location</option>
+                <option value="ponlab">Pondok Labu</option>
+                <option value="limo">Limo</option>
+            </select>
+
+            <label>Date</label>
+            <input type="date" name="date" required>
+
+            <button type="submit">Submit</button>
+        </form>
+     </div>
+     
+    <footer>
+        <div class="copyright aos">
+            <a href="https://www.instagram.com/irsyaadya23/"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/irsyaadyerremiaawwalludin"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+         <p class="aos">&copy; 2025 AndRaGe. All Rights Reserved.</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

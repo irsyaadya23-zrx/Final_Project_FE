@@ -1,25 +1,15 @@
-window.addEventListener("scroll", function() {
-    const navbar = this.document.querySelector("nav");
-    const triggerHeight = window.innerHeight * 0.90;
+const jarum = document.getElementById('speedo');
+const menu = document.getElementById('menu');
+const menuLinks = document.querySelectorAll('.menu a');
 
-    if (window.scrollY > triggerHeight) {
-        navbar.classList.add("solid");
-    } else {
-        navbar.classList.remove("solid");
-    }
+jarum.addEventListener('click', () => {
+  menu.classList.toggle('on');
 });
 
-const speedo = document.getElementById("speedo");
-const menu = document.getElementById("menu");
-
-speedo.addEventListener("click", () => {
-    menu.classList.toggle("active");
-});
-
-document.querySelectorAll(".menu li a").forEach(link => {
-    link.addEventListener("click", () => {
-        menu.classList.remove("active");
-    });
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 768) {
+    menu.classList.remove('on');
+  }
 });
 
 const observer = new IntersectionObserver((entries) => {

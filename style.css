@@ -16,6 +16,7 @@ nav {
     align-items: center;
     width: 100%;
     padding: 10px 20px;
+    top: 0;
     position: fixed;
     z-index: 10;
     background: rgba(255, 255, 255, 0.15);
@@ -49,6 +50,11 @@ nav.solid {
     animation: slideRight 1s ease-in-out forwards;
 }
 
+.logo h1 a {
+    text-decoration: none;
+    color: white;
+}
+
 .menu {
     display: flex;
     justify-content: space-between;
@@ -56,7 +62,9 @@ nav.solid {
     text-align: center;
     gap: 25px;
     margin-left: 400px;
-    opacity: 0;
+    opacity: 1;
+    transform: none;
+    right: 0;
 }
 
 .menu.show {
@@ -88,7 +96,7 @@ nav.solid {
     top: 0;
     width: 0%;
     height: 100%;
-    background: #00e923;
+    background: #6A00FF;
     z-index: -1;
     transition: width 0.3s ease;
 }
@@ -100,11 +108,6 @@ nav.solid {
 .speedo {
     display: none;
     cursor: pointer;
-}
-
-.speedo img {
-    width: 25px;
-    height: 25px;
 }
 
 .banner {
@@ -123,7 +126,7 @@ nav.solid {
 
 .banner img.show {
     opacity: 1;
-    animation: slideUp 1s ease-in-out forwards;
+    animation: slideLeft 1s ease-in-out forwards;
 }
 
 .banner-text {
@@ -350,7 +353,7 @@ nav.solid {
 
 footer {
     width: 100%;
-    height: 50vh;
+    height: 30vh;
     display: flex;
     flex-direction: column;
     gap: 50px;
@@ -393,7 +396,542 @@ footer p.show {
     animation: 1s ease-in-out forwards;
 }
 
-@keyframes slideUp {
+/*Services Page*/
+.services {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+}
+
+.services-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    background: linear-gradient(to right, #6A00FF, #00E5FF);
+    border-radius:0 0 20px 20px;
+    padding: 10px;
+    width: 100%;
+    height: 35vh;
+    opacity: 0;
+}
+
+.services-title.show {
+    opacity: 1;
+    animation: slideUp 1s ease-in-out forwards;
+}
+
+.services h1 {
+    font-family: Ubuntu;
+    font-size: 4rem;
+    color: white;
+    opacity: 0;
+}
+
+.services h1.show {
+    opacity: 1;
+    animation: slideUp 1s ease-in-out forwards;
+}
+
+.category-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 80%;
+    margin: 0;
+    padding: 20px;
+    border: 5px solid #00b8ff;
+    border-radius: 50px;
+    background: #252525;
+    opacity: 0;
+}
+
+.category-box.show {
+    opacity: 0;
+    animation: slideRight 1s ease-in-out forwards;
+}
+
+.category-box h1{
+    font-size: 4rem;
+    font-family: Ubuntu;
+    color: white;
+}
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  width: 100%;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.flip-card {
+  background: transparent;
+  width: 250px;
+  height: 300px;
+  perspective: 1000px;
+  opacity: 0;
+}
+
+.flip-card.show {
+    opacity: 1;
+    animation: slideRight 1s ease-in-out forwards;
+}
+
+.flip-card-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Tampilan depan */
+.flip-card-front {
+  background: linear-gradient(45deg,#5e17eb, #00b8ff);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  box-shadow: 0 0 10px rgba(0,229,255,0.3);
+}
+
+/* Tampilan belakang */
+.flip-card-back {
+  background: #222;
+  color: #fff;
+  transform: rotateY(180deg);
+  padding: 10px;
+  text-align: justify;
+  box-shadow: 0 0 10px rgba(0,229,255,0.3);
+}
+
+.performance-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding-right: 9px;
+    width: 75%;
+    height: 50vh;
+    border: 3px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px 10px 10px 20px;
+    overflow-y: scroll;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.performance-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    width: 70%;
+    height: 100px;
+    padding: 15px;
+    background: #1e1e1e;
+    border-radius: 50px;
+    transition: color 0.3 ease;
+    opacity: 0;
+    color: white;
+}
+
+.performance-box.show {
+    opacity: 1;
+    animation: slideLeft 1s ease-in-out forwards;
+}
+
+.performance-box::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0%;
+    height: 100%;
+    border-radius: 50px;
+    background: linear-gradient(to right, #6A00FF, #00E5FF);
+    z-index: -1;
+    transition: width 0.3s ease;
+}
+
+.performance-box:hover::before {
+    width: 100%;
+    color: white;
+}
+
+.performance-box:hover {
+    color: white;
+}
+
+.performance-box h2 {
+    font-size: 1rem;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00E5FF, #8A2CFF);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00BBD1, #6A1BC9);
+}
+
+/*Location*/
+.location-top {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    background: linear-gradient(to top, #00b8ff, #5e17eb);
+    height: 40vh;
+}
+
+.location-top h1 {
+    font-family: Momo Trust Display;
+    font-size: 5rem;
+    text-align: end;
+    color: white;
+    opacity: 0;
+}
+
+.location-top h1.show {
+    opacity: 1;
+    animation: slideDown 1s ease;
+}
+
+.location-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.location-subcontainer {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 70%;
+    height: auto;
+    padding: 25px;
+    background: #252525;
+    border-radius: 25px;
+}
+
+.location-box1, .location-box2 {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 200px;
+    height: 40vh;
+    border-radius: 20px;
+    flex: 1;
+    opacity: 0;
+}
+
+.location-box1.show {
+    opacity: 1;
+    animation: slideRight 1s ease;
+}
+
+.location-box2.show {
+    opacity: 1;
+    animation: slideLeft 1s ease;
+}
+
+.location-box1 {
+    background: #5e17eb;
+}
+
+.location-box2 {
+    background: #0cc0df;
+}
+
+.location-box1 a, .location-box2 a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    gap: 20px;
+}
+
+.location-box1 i, .location-box2 i {
+    font-size: 8rem;
+}
+
+.location-box1 h2, .location-box2 h2 {
+    font-family: Momo Trust Display;
+    font-size: 2rem;
+    text-align: center;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 70%;
+    padding: 20px;
+    margin-top: 50px;
+    background: #252525;
+    border-radius: 25px;
+    opacity: 0;
+}
+
+.form-container.show {
+    opacity: 1;
+    animation: slideRight 1.5s ease;
+}
+
+.form-container h1 {
+    font-family: Momo Trust Display;
+    font-size: 3rem;
+    color: white;
+    text-align: center;
+}
+
+.form-container label {
+    font-family: Poppins;
+    font-size: 1rem;
+    color: white;
+}
+
+.form-container input,
+.form-container select {
+    padding: 10px;
+    font-size: 1rem;
+    font-family: Poppins;
+    border-radius: 20px;
+    border: 1px solid #b4b4b4;
+    color: #b4b4b4;
+    background: #252525;
+}
+
+.form-container button {
+    padding: 12px;
+    background: white;
+    color: #252525;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-family: Poppins;
+    cursor: pointer;
+}
+
+.form-container button:hover {
+    background: rgb(176, 176, 176);
+}
+
+/*Racing Team*/
+.banner-team {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0 auto;
+}
+
+.banner-team img {
+    width: 100%;
+    height: 100vh;
+    opacity: 0;
+}
+
+.banner-team img.show {
+    opacity: 1;
+    animation: slideUp 1s ease-in-out forwards;
+}
+
+
+.banner-text-team {
+    position: absolute;
+    width: 95%;
+    height: 86.5vh;
+    padding: 20px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: transparent
+}
+
+.banner-text-team h1 {
+    font-family: Momo Trust Display;
+    font-size: 7rem;
+    color: white;
+    text-shadow: 0 3px 5px black;
+    margin-left: 0;
+    margin: 0;
+    opacity: 0;
+}
+
+.banner-text-team h1.show {
+    opacity: 1;
+    animation: slideRight 1s ease;
+}
+
+.rider-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    height: 25vh;
+    padding: 0;
+    margin: 0;
+    background: #252525;
+}
+
+.rider-title h1 {
+    font-family: Momo Trust Display;
+    font-size: 4.5rem;
+    color: white;
+    opacity: 0;
+    margin: 0;
+}
+
+.rider-title h1.show {
+    opacity: 1;
+    animation: slideDown 1s ease-in-out forwards;
+}
+
+.rider1, .rider2 {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    gap: 50px;
+    width: 100%;
+    height: 50vh;
+    opacity: 0;
+}
+
+.rider1.show, .rider2.show {
+    opacity: 1;
+    animation: slideRight 1s ease;
+}
+
+.rider1 {
+    background: #5e17eb;
+}
+
+.rider2 {
+    background: #0cc0df;
+}
+
+.rider-photo {
+    width: 400px;
+    height: 50vh;
+    padding: 0;
+    margin: 0;    
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    opacity: 0;
+}
+
+.rider-photo.show {
+    opacity: 1;
+    animation: slideUp 1.5s ease;
+}
+
+.rider-photo img {
+    width: 380px;
+    height: 380px;
+}
+
+.photo-shadow {
+    position: absolute;
+    width: 400px;
+    height: 150px;
+    background: linear-gradient(to top, black, transparent);
+    z-index: 5;
+}
+
+.detail-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+    margin-left: 0;
+}
+
+.detail-container h2 {
+    font-family: Momo Trust Display;
+    font-size: 5.5rem;
+    color: white;
+    padding: 0;
+    margin-bottom: 0;
+    opacity: 0;
+}
+
+.detail-container h2.show {
+    opacity: 1;
+    animation: slideUp 1.3s;
+}
+
+.detail-container img {
+    width: 220px;
+    height: 180px;
+    margin-top: 0;
+    opacity: 0;
+}
+
+.detail-container img.show {
+    opacity: 1;
+    animation: motorSlide2 1.5s ease;
+}
+
+
+@keyframes motorSlide2 {
+    from {
+        opacity: 0;
+        transform: translateX(-500px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideDown {
     from {
         opacity: 0;
         transform: translateY(-40px);
@@ -404,7 +942,7 @@ footer p.show {
     }
 }
 
-@keyframes slideDown {
+@keyframes slideUp {
     from {
         opacity: 0;
         transform: translateY(40px);
@@ -422,48 +960,340 @@ footer p.show {
     } 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateX(0);
     }
 }
 
 @keyframes slideLeft {
     from {
         opacity: 0;
-        transform: translateY(40px);
+        transform: translateX(40px);
     } 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateX(0);
     }
 }
 
 @media (max-width: 768px) {
+    .nav-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
     .menu {
+        display: none;
         position: absolute;
-        top: 70px;
+        top: 100%;
+        margin-left: 0;
         right: -100%;
         flex-direction: column;
         gap: 20px;
-        background: rgba(255, 255, 255, 0.15);
+        background: rgba(167, 167, 167, 0.616);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.63);
         box-shadow: 0 8px 32px 0 #0d2626;
-        width: 200px;
-        padding: 25px;
-        border-radius: 10px 0 0;
-        transition: 0.3s ease;
-        margin-left: 0;
+        width: 100%;
+        padding: 15px 0;
+        border-radius: 0 0 10px 10px;
+        text-align: center;
+        z-index: 99;
+        margin-top: 0;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 1s ease;
     }
 
-    .menu.active {
+    .menu.on {
+        display: flex;
         right: 0;
+        opacity: 1;
+        transform: translateY(0);
     }
 
     .speedo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        width: 50px;
+        height: 50px;
+        background: transparent;
+        cursor: pointer;
+        margin-right: 50px;
+    }
+
+    .speedo img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .base {
+        width: 100%;
+        height: 100%;
+    }
+
+    .top {
+        position: absolute;
+        top: 50px;
+        left: 50px;
+        width: 80%;
+        height: 80%;
+        z-index: 11;
+        transition: transform 1s ease;
+    }
+
+    .top:active {
+        transform: rotate(273deg);
+    }
+
+    .banner {
+        width: 100%;
+        height: 30vh;
+        margin-top: 12vh;
+    }
+
+    .banner img {
+        width: 100%;
+        height: 30vh;
+    }
+    
+    .banner-text {
+        width: 75%;
+        height: 30vh;
+    }
+
+    .banner-text h1 {
+        font-size: 3rem;
+    }
+
+    .about-us {
+        margin-top: 10px;
+    }
+
+    .about-us h1 {
+        font-size: 3rem;
+    }
+
+    .explain {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 80%;
+        padding: 20px 0 0 0;
+    }
+
+    .explain p {
+        font-size: 1rem;
+        margin: 20px;
+    }
+
+    .explain img {
+        width: 100%;
+        height: 100%;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .motor-section {
+        height: 10vh;
+    }
+
+    .motor-section img {
+        width: 250px;
+        height: 180px;
+    }
+
+    .reason {
+        margin-top: 200px;
+    }
+
+    .reason h1{
+        font-size: 3rem;
+    }
+
+    .sub-reason {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        width: 80%;
+        height: 150px;
+        padding: 20px;
+        gap: 30px;
+    }
+
+    .card p {
+        font-size: 1rem;
+        margin: 0;
+        text-align: left;
+    }
+
+    .card span {
+        font-size: 3rem;
+        width: 80px;
+        height: 80px;
+    }
+
+    footer {
+        height: 30vh;
+    }
+
+    footer p {
+        font-size: 0.8rem;
+    }
+
+    .copyright {
+        font-size: 1.5rem;
+    }
+
+    /*Services*/
+
+    .services h1 {
+        font-size: 2rem;
+    }
+
+    .services-title {
+        height: 25vh;
+    }
+
+    .flip-card {
+        background: transparent;
+        width: 90px;
+        height: 95px;
+    }
+    .flip-card h3 {
+        font-size: 0.5rem;
+    }
+
+    .flip-card ul li {
+        font-size: 0.5rem;
+    }
+
+    .flip-card-back {
+        text-align: left;
+    }
+
+    .category-box h1 {
+        text-align: center;
+    }
+
+    .performance-box {
+        height: 80px;
+    }
+
+    .performance-box h2 {
+        font-size: 0.8rem;
+    }
+
+    /*Racing Team*/
+    .banner-text-team {
+        width: 80%;
+    }
+
+    .banner-text-team h1 {
+        font-size: 3rem;
+    }
+
+    .rider-title {
+        height: 15vh;
+    }
+
+    .rider-title h1 {
+        font-size: 2rem;
+    }
+
+    .rider1, .rider2 {
+        display: flex;
+        align-items: center;
+        padding: 0;
+        gap: 50px;
+        width: 100%;
+        height: 25vh;
+        opacity: 0;
+    }
+
+    .rider-photo {
         width: 200px;
-        height: 200px;
-        border: 1px solid red;
+        height: 25vh;
+        padding: 0;
+        margin: 0;    
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+    }
+
+    .rider-photo img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .photo-shadow {
+        position: absolute;
+        width: 180px;
+        height: 50px;
+        background: linear-gradient(to top, black, transparent);
+        z-index: 5;
+    }
+
+    .detail-container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        align-items: center;
+        margin-left: 0;
+    }
+
+    .detail-container h2 {
+        font-family: Momo Trust Display;
+        font-size: 2rem;
+        color: white;
+        padding: 0;
+        margin-bottom: 0;
+    }
+
+    .detail-container img {
+        width: 110px;
+        height: 80px;
+        margin-top: 0;
+    }
+
+    /*Location*/
+
+    .location-top {
+        height: 30vh;
+    }
+
+    .location-top h1{
+        font-size: 2.5rem;
+    }
+
+    .location-box1, .location-box2 {
+        height: 20vh;
+        opacity: 0;
+    }
+
+    .location-box1 i, .location-box2 i {
+        font-size: 3rem;
+    }
+
+    .location-box1 h2, .location-box2 h2 {
+        font-size: 1rem;
     }
 
 }
